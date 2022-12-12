@@ -1,0 +1,98 @@
+stages:
+  - build
+  - deploy
+
+docker-build-master:
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  # Official docker image.
+  image: docker:19.03.12
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
+    - docker push "$CI_REGISTRY_IMAGE"
+  only:
+    - master
+
+docker-build-veritas:
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  # Official docker image.
+  image: docker:19.03.12
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE":veritas .
+    - docker push "$CI_REGISTRY_IMAGE":veritas
+  only:
+    - veritas
+
+docker-build-prod:
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  # Official docker image.
+  image: docker:19.03.12
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE":prod .
+    - docker push "$CI_REGISTRY_IMAGE":prod
+  only:
+    - prod
+
+deploy-to-kube:
+  stage: deploy
+  image: fedora:33
+  variables:
+    KUBE_NAMESPACE: bv-web-dev
+    KUBECONFIG: /etc/deploy/config
+    kube_config: __REMOVED_KUBE_CONFIG_B64__
+  script:
+    - sudo dnf install -y kubernetes-client jq
+    - mkdir -p /etc/deploy
+    - echo ${kube_config} | base64 -d > ${KUBECONFIG}
+    - echo "Trying to deploy to kube... $CI_KUBERNETES_ACTIVE"
+    - kubectl delete pods -n bv-web-dev -l io.kompose.service=britevue-web
+    - kubectl delete pods -n mdt -l io.kompose.service=britevue-web
+    - echo "server at https://bv.murraydistributedtechnologies.com"
+    # Slack notification
+    - >-
+      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://bv.murraydistributedtechnologies.com\"}" "__REMOVED_SLACK_WEBHOOK_URL__"
+  only:
+    - master
+
+
+
+deploy-to-kube-prod:
+  stage: deploy
+  image: fedora:33
+  variables:
+    KUBE_NAMESPACE: britevue
+    KUBECONFIG: /etc/deploy/config
+    kube_config: __REMOVED_KUBE_CONFIG_B64__
+  script:
+    - sudo dnf install -y kubernetes-client jq
+    - mkdir -p /etc/deploy
+    - echo ${kube_config} | base64 -d > ${KUBECONFIG}
+    - echo "Trying to deploy to kube... $CI_KUBERNETES_ACTIVE"
+    - kubectl delete pods -n britevue-prod -l io.kompose.service=britevue-web
+    - kubectl delete pods -n britevue-prod -l io.kompose.service=britevue-web
+    - echo "server at https://britevue.com"
+    # Slack notification
+    - >-
+      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://britevue.com\"}" "__REMOVED_SLACK_WEBHOOK_URL__"
+  only:
+    - prod
