@@ -233,7 +233,7 @@
                         <img
                           v-if="place.photos.length > 0"
                           :src="
-                            `https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=` +
+                            `https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=` +
                             place.photos[0].photo_reference +
                             `&maxwidth=300`
                           "
@@ -253,7 +253,7 @@
                               <img
                                 v-if="place.photos.length > 1"
                                 :src="
-                                  `https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=` +
+                                  `https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=` +
                                   place.photos[1].photo_reference +
                                   `&maxwidth=300`
                                 "
@@ -272,7 +272,7 @@
                               <img
                                 v-if="place.photos.length > 2"
                                 :src="
-                                  `https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=` +
+                                  `https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=` +
                                   place.photos[2].photo_reference +
                                   `&maxwidth=300`
                                 "
@@ -291,7 +291,7 @@
                               <img
                                 v-if="place.photos.length > 3"
                                 :src="
-                                  `https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=` +
+                                  `https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=` +
                                   place.photos[3].photo_reference +
                                   `&maxwidth=300`
                                 "
@@ -415,7 +415,6 @@
   </div>
 </template>
 <style lang="scss" src="./Landing.scss"></style>
-<script src="https://maps.googleapis.com/maps/api/js?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&libraries=places"></script>
 <script lang="ts">
 import axios from "axios";
 import { Vue, Component, Inject } from "vue-property-decorator";
@@ -615,7 +614,7 @@ export default class Landing extends Vue {
       ],
     };
     const loader = new Loader(
-      "__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__",
+      process.env.VUE_APP_GOOGLE_MAPS_API_KEY as string,
       options
     );
     const google = await loader.load();

@@ -59,18 +59,17 @@ deploy-to-kube:
   variables:
     KUBE_NAMESPACE: bv-web-dev
     KUBECONFIG: /etc/deploy/config
-    kube_config: __REMOVED_KUBE_CONFIG_B64__
   script:
     - sudo dnf install -y kubernetes-client jq
     - mkdir -p /etc/deploy
-    - echo ${kube_config} | base64 -d > ${KUBECONFIG}
+    - echo "${KUBE_CONFIG_B64}" | base64 -d > ${KUBECONFIG}
     - echo "Trying to deploy to kube... $CI_KUBERNETES_ACTIVE"
     - kubectl delete pods -n bv-web-dev -l io.kompose.service=britevue-web
     - kubectl delete pods -n mdt -l io.kompose.service=britevue-web
     - echo "server at https://bv.murraydistributedtechnologies.com"
     # Slack notification
     - >-
-      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://bv.murraydistributedtechnologies.com\"}" "__REMOVED_SLACK_WEBHOOK_URL__"
+      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://bv.murraydistributedtechnologies.com\"}" "$SLACK_WEBHOOK_URL"
   only:
     - master
 
@@ -82,17 +81,16 @@ deploy-to-kube-prod:
   variables:
     KUBE_NAMESPACE: britevue
     KUBECONFIG: /etc/deploy/config
-    kube_config: __REMOVED_KUBE_CONFIG_B64__
   script:
     - sudo dnf install -y kubernetes-client jq
     - mkdir -p /etc/deploy
-    - echo ${kube_config} | base64 -d > ${KUBECONFIG}
+    - echo "${KUBE_CONFIG_B64}" | base64 -d > ${KUBECONFIG}
     - echo "Trying to deploy to kube... $CI_KUBERNETES_ACTIVE"
     - kubectl delete pods -n britevue-prod -l io.kompose.service=britevue-web
     - kubectl delete pods -n britevue-prod -l io.kompose.service=britevue-web
     - echo "server at https://britevue.com"
     # Slack notification
     - >-
-      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://britevue.com\"}" "__REMOVED_SLACK_WEBHOOK_URL__"
+      curl -X POST --data-urlencode "payload={\"channel\": \"#devops\", \"username\": \"gitlab\", \"text\": \"Latest build viewable at https://britevue.com\"}" "$SLACK_WEBHOOK_URL"
   only:
     - prod

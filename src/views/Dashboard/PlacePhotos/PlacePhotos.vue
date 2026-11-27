@@ -76,7 +76,7 @@
         </div>
         <div v-if="typeof place.photos != 'undefined' && place.photos != null" class="row place-photos__images-list">
           <div class="col-12 col-sm-6 col-md-4 col-lg-3 place-photos__images-list-item" v-for="(photo, key) in place.photos.slice(0,showImages)" :key="key">
-            <img  :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+photo.photo_reference+`&maxwidth=600`" alt="" class="img-fluid"  @error="imageUrlAlt">
+            <img  :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+photo.photo_reference+`&maxwidth=600`" alt="" class="img-fluid"  @error="imageUrlAlt">
           </div>
         </div>
 

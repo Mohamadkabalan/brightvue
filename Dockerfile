@@ -4,6 +4,10 @@ USER root
 RUN chown -R 1001:1001 /bv
 USER 1001
 COPY . .
+# Secrets arrive as build args (docker build --build-arg NAME=value), never from the repo.
+ARG FONTAWESOME_NPM_AUTH_TOKEN
+ARG VUE_APP_GOOGLE_MAPS_API_KEY
+ENV VUE_APP_GOOGLE_MAPS_API_KEY=$VUE_APP_GOOGLE_MAPS_API_KEY
 RUN npm install
 ENV VUE_APP_BV_API_HOST=https://bv.murraydistributedtechnologies.com
 ENV VUE_APP_HC_APP_ID=602f28a22a16290e63b02ee6

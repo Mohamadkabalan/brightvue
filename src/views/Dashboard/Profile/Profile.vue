@@ -457,7 +457,7 @@
                         </div>
                         <div v-else class="col-auto pr-0">
                           <img v-if="typeof place.photos !='undefined' && place.photos != null"
-                               :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+place.photos[0].photo_reference+`&maxwidth=50`"
+                               :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+place.photos[0].photo_reference+`&maxwidth=50`"
                                @error="imageUrlAlt" alt="Card image cap" class="side-info-item__image">
                           <img v-else class="side-info-item__image" src="@/assets/images/no-photo-avatar-1.png"
                                :alt="place.title">

@@ -407,7 +407,7 @@
                       <div v-if="typeof place.photos != 'undefined'" class="row mx-n1">
                         <div class="place-detail__info-photos-item col-4 px-1 my-1" v-for="(photo, key) in place.photos.slice(0, 6)" :key="key">
                           <img  v-if="photo"
-                                :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+photo.photo_reference+`&maxwidth=300`"
+                                :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+photo.photo_reference+`&maxwidth=300`"
                                 @error="imageUrlAlt" alt="Card image cap" @click="openImageModal(photo.photo_reference,key,'google')">
                           <img  v-else
                                 src="@/assets/images/no-photo-avatar.png"
@@ -664,7 +664,7 @@ export default class Place extends Vue {
 
   async loadMap() {
     const options: LoaderOptions = {/* todo */};
-    const loader = new Loader('__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__', options);
+    const loader = new Loader(process.env.VUE_APP_GOOGLE_MAPS_API_KEY as string, options);
     const google = await loader.load();
     /* eslint-disable @typescript-eslint/no-explicit-any*/
     const con: any = this.$refs.map;

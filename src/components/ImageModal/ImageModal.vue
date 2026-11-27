@@ -15,7 +15,7 @@
                       <button id='previous' @click="previousImage()" class="modal-image__arrow modal-image__arrow--left"><font-awesome-icon :icon="['far', 'chevron-left']" /></button>
                       <button id='next' @click="nextImage()" class="modal-image__arrow modal-image__arrow--right"><font-awesome-icon :icon="['far', 'chevron-right']" /></button>
                         <div class="">
-                          <img v-if="source=='google'" :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+current_image+`&maxwidth=300`" alt="photo.alt" class="modal-image__main-image"/>
+                          <img v-if="source=='google'" :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+current_image+`&maxwidth=300`" alt="photo.alt" class="modal-image__main-image"/>
                           <img v-else :src="current_image"  alt="photo.alt" class="modal-image__main-image"/>
                         </div>
                         <!--<div class="row">
@@ -23,7 +23,7 @@
                                   <div class="modal-image__user-info">
                                       <div class="row align-items-center">
                                           <div class="col-auto pr-0">
-                                              <img :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+imagesList[0].photo_reference+`&maxwidth=300`" alt="" class="modal-image__user-image">
+                                              <img :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+imagesList[0].photo_reference+`&maxwidth=300`" alt="" class="modal-image__user-image">
                                           <p>{{mainImageModel}}</p>
                                           </div>
                                           <div class="col">
@@ -46,7 +46,7 @@
                             <div class="col-4 px-1 mb-2" v-for="(photo,index) in imagesList"
                         :key="photo.alt">
                                 <img v-if="source=='google'" @click="changeImage(index)"
-                        :src="`https://maps.googleapis.com/maps/api/place/photo?key=__REMOVED_VUE_APP_GOOGLE_MAPS_API_KEY__&photo_reference=`+photo.photo_reference+`&maxwidth=300`"
+                        :src="`https://maps.googleapis.com/maps/api/place/photo?key=${$mapsKey}&photo_reference=`+photo.photo_reference+`&maxwidth=300`"
                         :alt="photo.alt"
                         />
                               <img v-else @click="changeImage(index)"

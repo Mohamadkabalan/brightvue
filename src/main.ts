@@ -40,6 +40,8 @@ require('vue-flash-message/dist/vue-flash-message.min.css');
 Vue.config.productionTip = false;
 Vue.use(BootstrapVue);
 Vue.use(VueCookies)
+// Google Maps key for templates (set VUE_APP_GOOGLE_MAPS_API_KEY in .env.local or the build environment)
+Vue.prototype.$mapsKey = process.env.VUE_APP_GOOGLE_MAPS_API_KEY || '';
 library.add(faHeart, faLink,faShareAlt, faStar, faCoin, CoinR, faChevronDown, faSmileWink, faChevronLeft, faChevronRight,faSmile,faMapMarkedAlt,faCamera,faTrashAlt,faArrowToTop,faTimes,faPen,faQuestionCircle, faQuestion,faSearch,faBars,faCheck,faTimesCircle, fas);
 Vue.component('font-awesome-layers', FontAwesomeLayers)
 Vue.component('font-awesome-icon', FontAwesomeIcon)
